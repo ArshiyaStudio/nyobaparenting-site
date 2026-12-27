@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kebijakan Privasi | Nyoba Parenting</title>
+  <style>
+    :root { --bg: #faf8f4; --surface: #fff; --ink: #1e293b; --muted: #556275; --accent: #3f6a58; --border: #e5e0d6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    h2 { font-size: 18px; margin: 24px 0 6px; }
+    p, li { color: var(--muted); font-size: 15px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <p><a href="/">&larr; Kembali ke Beranda Nyoba Parenting</a></p>
+      <h1>Kebijakan Privasi</h1>
+      <p class="meta">Terakhir diperbarui: 28 Desember 2026</p>
+
+      <p>
+        Kebijakan Privasi ini menjelaskan cara aplikasi otomasi internal <strong>Nyoba Parenting</strong>
+        mengakses dan melindungi data saat terhubung ke YouTube Data API v3.
+      </p>
+
+      <h2>1. Data yang Diakses</h2>
+      <p>
+        Aplikasi ini hanya digunakan oleh pemilik kanal <strong>@NyobaParenting</strong> dan tidak dibuka
+        untuk pendaftaran pengguna umum. Izin Google OAuth yang diminta terbatas pada:
+      </p>
+      <ul>
+        <li><code>https://www.googleapis.com/auth/youtube.upload</code>: mengunggah video Shorts terjadwal ke kanal Nyoba Parenting.</li>
+        <li><code>https://www.googleapis.com/auth/youtube.readonly</code>: membaca ringkasan performa video milik kanal sendiri (tayangan, suka, komentar).</li>
+      </ul>
+
+      <h2>2. Penggunaan Data</h2>
+      <p>
+        Data yang diambil hanya dipakai untuk penjadwalan publikasi konten dan evaluasi performa kanal internal.
+        Kami tidak menjual, menyewakan, atau membagikan data pengguna Google kepada pihak ketiga mana pun.
+        Penggunaan informasi yang diterima dari Google API mematuhi
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        termasuk ketentuan Limited Use.
+      </p>
+
+      <h2>3. Penyimpanan & Keamanan</h2>
+      <p>
+        Kredensial OAuth disimpan terenkripsi sebagai secret pada layanan CI/CD internal pemilik kanal
+        dan tidak pernah dipublikasikan di kode sumber maupun dibagikan keluar.
+        Pemilik kanal dapat mencabut akses kapan saja melalui halaman
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Izin Akun Google</a>.
+      </p>
+
+      <h2>4. Kontak</h2>
+      <p>
+        Pertanyaan terkait kebijakan privasi ini dapat dikirim ke
+        <a href="mailto:rendratidara@gmail.com">rendratidara@gmail.com</a>.
+      </p>
+    </div>
+  </main>
+</body>
+</html>
