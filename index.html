@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nyoba Parenting | Catatan Ayah Dua Anak, Masih Belajar</title>
-  <meta name="description" content="Catatan jujur seorang ayah dua anak tentang belajar sabar, membangun kebiasaan komunikasi hangat, dan tumbuh bersama di rumah." />
+  <title>Nyoba Parenting</title>
+  <meta name="description" content="Catatan jujur seorang ayah dua anak tentang belajar nahan nada bicara, ngobrol bareng anak, dan berbenah pelan-pelan di rumah." />
   <style>
     :root {
       --bg: #faf8f4;
-      --surface: #ffffff;
       --ink: #1e293b;
-      --muted: #556275;
-      --accent: #3f6a58;
-      --border: #e5e0d6;
+      --muted: #526071;
+      --subtle: #64748b;
+      --accent: #355e4d;
+      --border: #e4ded3;
+      --surface: #f3efe7;
     }
     * { box-sizing: border-box; }
     body {
@@ -21,100 +22,240 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .handle {
+      font-size: 13px;
+      color: var(--subtle);
     }
     main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 20px 64px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      background: #eef4f1;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      padding: 44px 0 40px;
     }
     h1 {
-      font-size: clamp(26px, 4vw, 36px);
-      line-height: 1.2;
-      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      color: var(--ink);
     }
-    h2 {
-      font-size: 19px;
-      margin: 28px 0 8px;
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      max-width: 58ch;
     }
-    p { margin: 0 0 14px; color: var(--muted); }
-    .channels {
+    .section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin: 0 0 16px;
+    }
+    .channel-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+    .channel-list li {
+      border-bottom: 1px solid var(--border);
+    }
+    .channel-list a {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 20px 0 8px;
-    }
-    .channels a {
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 4px;
       text-decoration: none;
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 14px;
-      font-weight: 500;
-      background: var(--bg);
+      transition: background-color 150ms ease-out;
     }
-    .channels a:hover { border-color: var(--accent); color: var(--accent); }
-    footer {
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+    .channel-list a:hover {
+      background: var(--surface);
+    }
+    .channel-list a:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(53, 94, 77, 0.4);
+      border-radius: 6px;
+    }
+    .ch-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .ch-meta {
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .ch-arrow {
+      font-size: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .schedule {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .schedule-item dt {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .schedule-item dd {
+      margin: 0;
       font-size: 14px;
       color: var(--muted);
     }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    .note {
+      font-size: 13px;
+      color: var(--subtle);
+      margin: 0;
+      max-width: 60ch;
+    }
+    footer {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 20px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 28px 18px 48px; }
+      main { padding: 32px 0; }
+      .schedule { grid-template-columns: 1fr; gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .channel-list a { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="card">
-      <span class="tag">@NyobaParenting</span>
-      <h1>Catatan ayah dua anak yang masih belajar.</h1>
-      <p>
-        Nyoba Parenting adalah ruang berbagi cerita sehari-hari seputar pengasuhan anak,
-        belajar menjaga nada bicara di rumah, dan memperbaiki diri pelan-pelan tanpa menggurui.
-      </p>
-      <p>
-        Konten hadir dalam bentuk video pendek dan carousel edukatif yang terbit rutin di kanal resmi berikut:
-      </p>
-      <div class="channels">
-        <a href="https://www.youtube.com/@NyobaParenting" target="_blank" rel="noopener noreferrer">YouTube @NyobaParenting</a>
-        <a href="https://www.instagram.com/nyobaparenting/" target="_blank" rel="noopener noreferrer">Instagram @nyobaparenting</a>
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook Page Nyoba Parenting</a>
-      </div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">Nyoba Parenting</a>
+      <span class="handle">@NyobaParenting</span>
+    </header>
 
-      <h2>Tentang Aplikasi Penerbitan Internal</h2>
-      <p>
-        Halaman ini juga menjadi beranda resmi untuk aplikasi otomasi internal <strong>Nyoba Parenting</strong>
-        yang digunakan sendiri oleh pemilik kanal untuk menjadwalkan unggahan YouTube Shorts
-        dan membaca ringkasan performa video melalui YouTube Data API v3.
+    <main>
+      <h1>Dulu saya paling nggak tahan dengar nada tinggi. Sekarang saya belajar supaya rumah sendiri nggak ikut berisik.</h1>
+      <p class="lead">
+        Nyoba Parenting berisi catatan singkat saya sebagai ayah dua anak. Isinya pengalaman
+        sehari-hari: dari cara ngajak ngobrol di perjalanan sekolah sampai menahan diri saat
+        kepala lagi penuh.
+      </p>
+      <p class="lead">
+        Bukan nasihat ahli, cuma catatan yang sedang dicoba langsung di rumah.
       </p>
 
-      <footer>
-        <a href="/privacy.html">Kebijakan Privasi</a>
-        <a href="/terms.html">Ketentuan Layanan</a>
-        <span>Kontak: <a href="mailto:rendratidara@gmail.com">rendratidara@gmail.com</a></span>
-      </footer>
-    </div>
-  </main>
+      <section class="section" aria-labelledby="jadwal-heading">
+        <h2 class="eyebrow" id="jadwal-heading">Jadwal Terbit</h2>
+        <dl class="schedule">
+          <div class="schedule-item">
+            <dt>Rabu, 05.00 WIB</dt>
+            <dd>Video pendek cerita dan refleksi satu masalah kecil di rumah.</dd>
+          </div>
+          <div class="schedule-item">
+            <dt>Sabtu, 07.00 WIB</dt>
+            <dd>Carousel 5 slide berisi langkah yang bisa dicoba bareng anak.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="kanal-heading">
+        <h2 class="eyebrow" id="kanal-heading">Kanal Resmi</h2>
+        <ul class="channel-list">
+          <li>
+            <a href="https://www.youtube.com/@NyobaParenting" target="_blank" rel="noopener noreferrer">
+              <span>
+                <span class="ch-name">YouTube</span><br />
+                <span class="ch-meta">@NyobaParenting</span>
+              </span>
+              <span class="ch-arrow" aria-hidden="true">Buka &rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/nyobaparenting/" target="_blank" rel="noopener noreferrer">
+              <span>
+                <span class="ch-name">Instagram</span><br />
+                <span class="ch-meta">@nyobaparenting</span>
+              </span>
+              <span class="ch-arrow" aria-hidden="true">Buka &rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/profile.php?id=1149123221620960" target="_blank" rel="noopener noreferrer">
+              <span>
+                <span class="ch-name">Facebook Page</span><br />
+                <span class="ch-meta">Nyoba Parenting</span>
+              </span>
+              <span class="ch-arrow" aria-hidden="true">Buka &rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="app-heading">
+        <h2 class="eyebrow" id="app-heading">Catatan Aplikasi</h2>
+        <p class="note">
+          Situs ini juga dipakai sebagai halaman resmi untuk alat penjadwalan internal
+          <strong>Nyoba Parenting</strong>. Alat ini hanya digunakan oleh pemilik kanal untuk
+          mengunggah YouTube Shorts dan membaca ringkasan tayangan lewat YouTube Data API v3.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <nav aria-label="Tautan hukum">
+        <a href="/privacy">Kebijakan Privasi</a>
+        <a href="/terms">Ketentuan Layanan</a>
+      </nav>
+      <a href="mailto:rendratidara@gmail.com">rendratidara@gmail.com</a>
+    </footer>
+  </div>
 </body>
 </html>

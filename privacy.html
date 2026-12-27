@@ -5,65 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kebijakan Privasi | Nyoba Parenting</title>
   <style>
-    :root { --bg: #faf8f4; --surface: #fff; --ink: #1e293b; --muted: #556275; --accent: #3f6a58; --border: #e5e0d6; }
+    :root {
+      --bg: #faf8f4;
+      --ink: #1e293b;
+      --muted: #526071;
+      --subtle: #64748b;
+      --accent: #355e4d;
+      --border: #e4ded3;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
-    h1 { font-size: 28px; margin: 0 0 6px; }
-    h2 { font-size: 18px; margin: 24px 0 6px; }
-    p, li { color: var(--muted); font-size: 15px; }
-    ul { padding-left: 20px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 40px 24px 64px; }
+    header { padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    header a { font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: none; }
+    header a:hover { text-decoration: underline; }
+    main { padding: 36px 0; }
+    h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 6px; }
+    .meta { font-size: 13px; color: var(--subtle); margin: 0 0 28px; }
+    h2 { font-size: 16px; font-weight: 600; margin: 28px 0 8px; }
+    p, li { font-size: 15px; color: var(--muted); max-width: 60ch; }
+    ul { padding-left: 20px; margin: 8px 0 16px; }
+    li { margin-bottom: 6px; }
+    code { font-size: 13px; background: #f3efe7; padding: 2px 6px; border-radius: 4px; color: var(--ink); }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .meta { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    footer { padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   </style>
 </head>
 <body>
-  <main>
-    <div class="card">
-      <p><a href="/">&larr; Kembali ke Beranda Nyoba Parenting</a></p>
+  <div class="wrap">
+    <header>
+      <a href="/">&larr; Nyoba Parenting</a>
+    </header>
+    <main>
       <h1>Kebijakan Privasi</h1>
-      <p class="meta">Terakhir diperbarui: 28 Desember 2026</p>
+      <p class="meta">Diperbarui 28 Desember 2026</p>
 
       <p>
-        Kebijakan Privasi ini menjelaskan cara aplikasi otomasi internal <strong>Nyoba Parenting</strong>
-        mengakses dan melindungi data saat terhubung ke YouTube Data API v3.
+        Alat penjadwalan internal <strong>Nyoba Parenting</strong> hanya dipakai oleh pemilik
+        kanal @NyobaParenting. Tidak ada pendaftaran pengguna umum dan tidak ada pengumpulan
+        data pribadi penonton.
       </p>
 
-      <h2>1. Data yang Diakses</h2>
-      <p>
-        Aplikasi ini hanya digunakan oleh pemilik kanal <strong>@NyobaParenting</strong> dan tidak dibuka
-        untuk pendaftaran pengguna umum. Izin Google OAuth yang diminta terbatas pada:
-      </p>
+      <h2>Izin Google yang dipakai</h2>
       <ul>
-        <li><code>https://www.googleapis.com/auth/youtube.upload</code>: mengunggah video Shorts terjadwal ke kanal Nyoba Parenting.</li>
-        <li><code>https://www.googleapis.com/auth/youtube.readonly</code>: membaca ringkasan performa video milik kanal sendiri (tayangan, suka, komentar).</li>
+        <li><code>youtube.upload</code> untuk mengunggah video Shorts terjadwal ke kanal Nyoba Parenting.</li>
+        <li><code>youtube.readonly</code> untuk membaca angka tayangan, suka, dan komentar video milik kanal sendiri.</li>
       </ul>
 
-      <h2>2. Penggunaan Data</h2>
+      <h2>Cara data dipakai dan disimpan</h2>
       <p>
-        Data yang diambil hanya dipakai untuk penjadwalan publikasi konten dan evaluasi performa kanal internal.
-        Kami tidak menjual, menyewakan, atau membagikan data pengguna Google kepada pihak ketiga mana pun.
-        Penggunaan informasi yang diterima dari Google API mematuhi
+        Data kanal hanya dipakai untuk penjadwalan unggahan dan catatan evaluasi internal.
+        Tidak dijual atau dibagikan ke pihak ketiga. Penggunaan data dari Google API mengikuti
         <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
-        termasuk ketentuan Limited Use.
+        termasuk aturan Limited Use.
       </p>
-
-      <h2>3. Penyimpanan & Keamanan</h2>
       <p>
-        Kredensial OAuth disimpan terenkripsi sebagai secret pada layanan CI/CD internal pemilik kanal
-        dan tidak pernah dipublikasikan di kode sumber maupun dibagikan keluar.
-        Pemilik kanal dapat mencabut akses kapan saja melalui halaman
+        Token OAuth disimpan sebagai secret terenkripsi di layanan otomasi milik pemilik kanal.
+        Akses dapat dicabut kapan saja lewat
         <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Izin Akun Google</a>.
       </p>
 
-      <h2>4. Kontak</h2>
+      <h2>Kontak</h2>
       <p>
-        Pertanyaan terkait kebijakan privasi ini dapat dikirim ke
+        Pertanyaan soal kebijakan ini bisa dikirim ke
         <a href="mailto:rendratidara@gmail.com">rendratidara@gmail.com</a>.
       </p>
-    </div>
-  </main>
+    </main>
+    <footer>
+      <a href="/terms">Ketentuan Layanan</a>
+      <span>@NyobaParenting</span>
+    </footer>
+  </div>
 </body>
 </html>
